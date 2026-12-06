@@ -72,9 +72,9 @@ export default function GuessMap({ guess, onGuess, disabled, truth, distanceKm, 
     if (guess) {
       guessMarkerRef.current = L.circleMarker([guess.lat, guess.lng], {
         radius: 8,
-        color: '#4da3ff',
+        color: '#5eead4',
         weight: 3,
-        fillColor: '#4da3ff',
+        fillColor: '#5eead4',
         fillOpacity: 0.9,
       })
         .addTo(map)
@@ -97,9 +97,9 @@ export default function GuessMap({ guess, onGuess, disabled, truth, distanceKm, 
 
     truthMarkerRef.current = L.circleMarker([truth.lat, truth.lng], {
       radius: 8,
-      color: '#ff5d5d',
+      color: '#ff6b6b',
       weight: 3,
-      fillColor: '#ff5d5d',
+      fillColor: '#ff6b6b',
       fillOpacity: 0.9,
     })
       .addTo(map)
@@ -121,7 +121,7 @@ export default function GuessMap({ guess, onGuess, disabled, truth, distanceKm, 
     ];
 
     lineRef.current = L.polyline(points, {
-      color: '#ffd166',
+      color: '#ffcc66',
       weight: 2.5,
       dashArray: '6 6',
     }).addTo(map);

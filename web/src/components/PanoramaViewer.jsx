@@ -21,6 +21,10 @@ export default function PanoramaViewer({ round }) {
       panorama: initial,
       navbar: false,
       loadingImg: null,
+      // Start at the horizon rather than wherever the image's centre happens
+      // to point (often sky or pavement).
+      defaultPitch: 0,
+      defaultYaw: 0,
     });
     const onLoaded = () => debug('viewer', 'panorama loaded', { imageUrl: initial });
     const onError = (event) =>

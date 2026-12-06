@@ -4,3 +4,6 @@ server/cache/
 server/logs/
 .env
 *.log
+
+# Locally installed agent skills
+.opencode/skills/

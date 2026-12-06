@@ -11,6 +11,7 @@ export default function ResultCard({ result, onNext }) {
   return (
     <div className="overlay">
       <div className="card result-card">
+        <p className="eyebrow">Round {(result.round ?? 0) + 1}</p>
         <h2>{headline}</h2>
         <div className="result-stats">
           <div>

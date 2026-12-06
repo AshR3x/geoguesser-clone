@@ -108,14 +108,17 @@ export default function App() {
     return (
       <div className="menu">
         <div className="card menu-card">
-          <h1>GeoGuess Clone</h1>
+          <p className="eyebrow">Open street imagery</p>
+          <h1>
+            GeoGuess <span>Clone</span>
+          </h1>
           <p>Explore street-level imagery from open sources and drop a pin where you think it is.</p>
           <button className="primary" onClick={start} disabled={loading}>
             {loading ? 'Starting…' : `Play ${ROUNDS} rounds`}
           </button>
           {error && <p className="error">{error}</p>}
           <p className="attribution">
-            Imagery: Panoramax contributors (open licenses) · Map: © OpenStreetMap contributors
+            Imagery: Panoramax contributors · Map: Esri / OpenStreetMap
           </p>
         </div>
       </div>
@@ -126,7 +129,11 @@ export default function App() {
     return (
       <div className="menu">
         <div className="card menu-card summary">
-          <h1>{totalScore.toLocaleString()} pts</h1>
+          <p className="eyebrow">Run complete</p>
+          <h1 className="summary-score">
+            {totalScore.toLocaleString()}
+            <span>pts</span>
+          </h1>
           <ul>
             {results.map((r, i) => (
               <li key={i}>
@@ -149,10 +156,16 @@ export default function App() {
       <PanoramaViewer round={game?.round} />
 
       <div className="hud">
-        <span>
-          Round {roundIndex + 1} / {game?.rounds}
-        </span>
-        <span>{totalScore.toLocaleString()} pts</span>
+        <div className="hud-item">
+          <span className="hud-label">Round</span>
+          <span className="hud-value">
+            {roundIndex + 1} / {game?.rounds}
+          </span>
+        </div>
+        <div className="hud-item">
+          <span className="hud-label">Score</span>
+          <span className="hud-value">{totalScore.toLocaleString()}</span>
+        </div>
         <button
           className={`ai-button ${hint ? 'used' : ''}`}
           onClick={askAi}
