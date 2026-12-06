@@ -7,11 +7,25 @@ No API keys required: imagery comes from [Panoramax](https://panoramax.fr), a
 federated open street-level imagery catalogue. An optional Mapillary token adds
 extra worldwide coverage.
 
+## Screenshots
+
+360° street imagery, a draggable guess map, and a local AI hint that costs 25% of
+the round's score:
+
+<p align="center">
+  <img src="docs/screenshots/gameplay.png" width="49%" alt="Gameplay: 360 street imagery with the draggable guess map" />
+  <img src="docs/screenshots/ai-hint.png" width="49%" alt="AI hint card showing a 25% score penalty" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/result.png" width="49%" alt="Round result with the distance line and score badge on the map" />
+  <img src="docs/screenshots/menu.png" width="49%" alt="Start screen" />
+</p>
+
 ## Features
 
 - 5-round games with GeoGuessr-style distance scoring (5000 pts at the exact spot)
 - 360° panorama viewer (Photo Sphere Viewer) with a flat-photo fallback
-- Leaflet guess map with OSM tiles and a guess-vs-truth result line
+- Leaflet guess map with a keyless Esri dark basemap and a guess-vs-truth result line
 - Lazy imagery fetching: images are downloaded from the source **on request**
   and cached on disk with an LRU size cap - no bulk downloads
 - Coordinates never reach the browser before the guess
@@ -28,14 +42,14 @@ Panoramax / Mapillary APIs
         ▼                                   │ on-demand fetch
 [React + Vite] ──► [Photo Sphere Viewer]
         │
-        └──► [Leaflet + OSM tiles]
+        └──► [Leaflet + Esri dark tiles]
 ```
 
 | Layer     | Choice                                             |
 | --------- | -------------------------------------------------- |
 | Frontend  | React 19 + Vite 6                                  |
 | Viewer    | `@photo-sphere-viewer/core`                        |
-| Map       | Leaflet + OpenStreetMap tiles                      |
+| Map       | Leaflet + Esri dark canvas tiles (no key)           |
 | Backend   | Node.js + Express 5                                |
 | Cache     | Filesystem + JSON index, LRU eviction (2 GB default) |
 | Imagery   | Panoramax (free), Mapillary (optional token)       |
@@ -143,9 +157,9 @@ coverage is strongest in France and Belgium right now - add any
 - **Panoramax imagery**: open licenses per instance (e.g. Etalab 2.0,
   CC BY-SA). The photographer/license is shown in the game UI.
 - **Mapillary imagery** (optional): CC BY-SA 4.0, © Mapillary contributors.
-- **Map tiles**: © OpenStreetMap contributors, ODbL. Public OSM tiles are fine
-  for development; for a public deployment, self-host tiles (e.g. Protomaps) or
-  use a commercial provider.
+- **Map tiles**: Esri World Dark Gray Canvas (keyless, attribution shown in the
+  map corner). Esri's terms apply; for a public or high-traffic deployment,
+  self-host tiles (e.g. Protomaps `.pmtiles`) or use a commercial provider.
 
 ## Roadmap
 
