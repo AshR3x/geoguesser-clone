@@ -82,9 +82,11 @@ export default function PanoramaViewer({ round }) {
   if (!round) return null;
 
   if (!round.pano) {
+    const src = flatSrc || round.imageUrl;
     return (
       <div className="flat-viewer">
-        <img src={flatSrc || round.imageUrl} alt="Street-level view" draggable="false" />
+        <img className="flat-backdrop" src={src} alt="" aria-hidden="true" draggable="false" />
+        <img className="flat-image" src={src} alt="Street-level view" draggable="false" />
       </div>
     );
   }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { GripIcon } from './Icon.jsx';
 
 const MIN_W = 300;
 const MIN_H = 220;
@@ -107,8 +108,11 @@ export default function FloatingPanel({ title = 'Map', children, footer }) {
       style={{ left: rect.x, top: rect.y, width: rect.w, height: rect.h }}
     >
       <div className="panel-handle" onPointerDown={beginDrag} title="Drag to move">
-        <span className="grip">⠿</span>
+        <span className="grip">
+          <GripIcon size={14} />
+        </span>
         <span>{title}</span>
+        <span className="panel-meta">drag · resize</span>
       </div>
       <div className="panel-body">{children}</div>
       {footer && <div className="map-footer">{footer}</div>}

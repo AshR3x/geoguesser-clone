@@ -10,8 +10,9 @@ extra worldwide coverage.
 ## Screenshots
 
 A distinctive dark visual system: one mint accent, layered surfaces, and
-purposeful motion. Street imagery, a draggable guess map, and a local AI hint
-that costs 25% of the round's score:
+purposeful motion — from the asymmetric run briefing to the end-of-run debrief.
+Street imagery, a draggable guess map, and a local AI hint that costs 25% of the
+round's score:
 
 <p align="center">
   <img src="docs/screenshots/gameplay.png" width="49%" alt="Gameplay: street imagery with the draggable guess map" />
@@ -19,10 +20,10 @@ that costs 25% of the round's score:
 </p>
 <p align="center">
   <img src="docs/screenshots/result.png" width="49%" alt="Round result with the distance line and score badge on the map" />
-  <img src="docs/screenshots/summary.png" width="49%" alt="End-of-game summary with per-round distance and score" />
+  <img src="docs/screenshots/summary.png" width="49%" alt="End-of-run debrief with rank, accuracy bars, and per-round scores" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/menu.png" width="49%" alt="Start screen" />
+  <img src="docs/screenshots/menu.png" width="49%" alt="Start screen with the field briefing and run setup" />
   <img src="docs/screenshots/map-result.png" width="49%" alt="Close-up of the guess map with the distance line and score badge" />
 </p>
 
